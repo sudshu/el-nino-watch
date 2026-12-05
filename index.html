@@ -666,6 +666,8 @@ html{scroll-padding-top:.75rem}
 .wnav a[hidden]{display:none}
 @media (max-width:420px){.wnav{gap:.35rem}.wnav a{padding:.3rem .62rem;font-size:.84rem}}
 #land-flux,#monthly,#latitude,#nm-maps,#about{scroll-margin-top:.75rem}
+/* the page moves keyboard focus to a section after a jump link; Safari then drew a focus ring around the whole section */
+#land-flux:focus,#monthly:focus,#latitude:focus,#nm-maps:focus,#about:focus{outline:none}
 /* one section alone under the navigation (assets/watch_frame.js, case 3) */
 html[data-only] .intro-grid,html[data-only] .nojs-note,
 html[data-only] #land-flux,html[data-only] #monthly,html[data-only] #latitude,html[data-only] #nm-maps,html[data-only] #about{display:none}
