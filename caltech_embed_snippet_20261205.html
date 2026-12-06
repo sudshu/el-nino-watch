@@ -1,0 +1,46 @@
+<!-- El Niño watch on oco.caltech.edu/el_nino_watch (5 Dec 2026; replaces caltech_embed_snippet.html).
+     Paste this whole block in place of the current <iframe …> line.
+
+     What it does
+     1. The script makes the frame exactly as tall as the page inside it, on every screen, and keeps it so when a
+        reader opens a note or the maps appear. That ends the double scrolling on phones.
+     2. The script also scrolls the Caltech page when a reader taps a chip of the page's section navigation
+        (a frame from another site cannot scroll the page around it; Safari on iPhone does not allow it at all).
+     3. If the content system removes the script, the frame still gets a workable height from the style attribute:
+        tall on narrow screens, shorter on wide ones (the numbers come from measuring the page at every width).
+        height="5400" is the last fallback for a browser that ignores the formula.
+
+     4. allowfullscreen (and allow="fullscreen; …") lets the explainer video inside the page go full screen: a video
+        nested two frames deep may only do so if every frame around it allows it. "autoplay" in the same list lets
+        the video start on the reader's first click on its picture; without it the player needs a second click.
+        If the allow="…" list is unwelcome, allowfullscreen alone is enough for full screen.
+
+     The script accepts messages only from https://sudshu.github.io and only from this frame, and it only ever
+     reads two numbers from them (a height and a position). -->
+<iframe id="el-nino-watch-frame" src="https://sudshu.github.io/el-nino-watch/?embed=1" title="El Niño Watch: Tracking the 2026 El Niño’s impact on the carbon cycle" width="100%" height="5400" allowfullscreen allow="fullscreen; autoplay; encrypted-media; picture-in-picture" style="display:block;width:100%;max-width:1440px;margin:0 auto;border:0;height:max(min(calc(4520px + 55vw),5330px),min(5700px,calc((960px - 100vw)*9999)),min(max(calc(12770px - 1200vw),calc(9990px - 500vw),calc(8480px - 160vw)),calc((800px - 100vw)*9999)));"></iframe>
+<script>
+(function () {
+  var ORIGIN = "https://sudshu.github.io";
+  var frame = document.getElementById("el-nino-watch-frame");
+  if (!frame || !window.addEventListener) return;
+  function ping() {
+    try { frame.contentWindow.postMessage({ type: "el-nino-watch:ping", can: ["height", "scroll"] }, ORIGIN); } catch (e) {}
+  }
+  window.addEventListener("message", function (e) {
+    if (e.origin !== ORIGIN || e.source !== frame.contentWindow) return;
+    var d = e.data || {}, n;
+    if (d.type === "el-nino-watch:height") {
+      n = Math.round(+d.height);
+      if (n > 600 && n < 30000) frame.style.height = n + "px";
+    } else if (d.type === "el-nino-watch:scroll") {
+      n = Math.round(+d.top);
+      if (n >= 0 && n < 30000) {
+        var y = Math.max(0, frame.getBoundingClientRect().top + (window.pageYOffset || 0) + n - 8);
+        try { window.scrollTo({ top: y, behavior: "smooth" }); } catch (err) { window.scrollTo(0, y); }
+      }
+    }
+  });
+  frame.addEventListener("load", ping);
+  ping();
+})();
+</script>
