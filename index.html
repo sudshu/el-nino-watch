@@ -644,18 +644,14 @@ details.lf-more-sm>.caption{margin-top:.2rem}
 @media(max-width:640px){#lf-headline{flex-basis:100%}}
 </style>
 <style id="watch-addons-css">
-/* W4 intro: the text and the video end at about the same height on wide screens */
 @media (min-width:861px){
   .intro-grid{grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);align-items:center}
-  .intro-grid>.dek{font-size:clamp(1.02rem,.1rem + 1.45vw,1.44rem);line-height:1.46}
+  .intro-grid>.dek{font-size:clamp(.94rem,.06rem + 1.52vw,1.46rem);line-height:1.46}
 }
-/* W5 no units switches on this page */
 #controls{display:none!important}
 html{scroll-padding-top:.75rem}
-/* W6 the title is the page's headline in the embed too */
 .embed #title{position:static!important;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal}
 .embed .intro{padding-top:.9rem}
-/* W7 section navigation */
 .wnav{display:flex;flex-wrap:wrap;gap:.4rem .45rem;margin:.75rem 0 .15rem}
 .wnav a{display:inline-flex;align-items:center;min-height:2.3rem;padding:.3rem .85rem;border:1px solid var(--rule);border-radius:999px;
   background:var(--bg);color:var(--ink);font:600 .9rem "Public Sans",system-ui,sans-serif;text-decoration:none;white-space:nowrap}
@@ -665,16 +661,23 @@ html{scroll-padding-top:.75rem}
 .wnav a.wnav-all{border-style:dashed;color:var(--accent)}
 .wnav a[hidden]{display:none}
 @media (max-width:420px){.wnav{gap:.35rem}.wnav a{padding:.3rem .62rem;font-size:.84rem}}
-#land-flux,#monthly,#latitude,#nm-maps,#about{scroll-margin-top:.75rem}
-/* the page moves keyboard focus to a section after a jump link; Safari then drew a focus ring around the whole section */
+#land-flux,#monthly,#latitude,#nm-maps,#about{scroll-margin-top:4rem}
+#watch-nav-hold{height:0}
+.wnav.pinned{position:fixed;left:0;right:0;top:0;z-index:30;margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+  padding:.42rem max(clamp(1rem,3.2vw,2rem),calc((100% - 88rem)/2 + clamp(1rem,3.2vw,2rem)));
+  background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--rule);transition:opacity .15s}
+.wnav.pinned::-webkit-scrollbar{display:none}
+.wnav.pinned a{flex:none;min-height:2.2rem;padding:.25rem .75rem}
+.wnav.pinned.moving{opacity:0;pointer-events:none}
+@media (max-width:440px){.wnav.pinned{gap:.25rem;padding-left:.6rem;padding-right:.6rem}.wnav.pinned a{padding:.2rem .44rem;font-size:.78rem}}
+.nm-bar{top:calc(var(--nm-stick,0px) + var(--wnav-pin-h,0px))}
 #land-flux:focus,#monthly:focus,#latitude:focus,#nm-maps:focus,#about:focus{outline:none}
-/* one section alone under the navigation (assets/watch_frame.js, case 3) */
 html[data-only] .intro-grid,html[data-only] .nojs-note,
 html[data-only] #land-flux,html[data-only] #monthly,html[data-only] #latitude,html[data-only] #nm-maps,html[data-only] #about{display:none}
 html[data-only="land-flux"] #land-flux,html[data-only="monthly"] #monthly,html[data-only="latitude"] #latitude,
 html[data-only="nm-maps"] #nm-maps,html[data-only="about"] #about{display:block}
 html[data-only] section.block.sub{padding-top:.6rem}
-/* W3 toggle rows under the land-flux plot share one look */
 #lf-about{border-top:1px solid var(--rule)}
 #lf-about+#lf-calc{border-top:0}
 #lf-about>summary{cursor:pointer;padding:.65rem 0;font:500 1.22rem "Newsreader",Georgia,serif;list-style:none;display:flex;gap:.6rem;align-items:baseline}
@@ -683,20 +686,15 @@ html[data-only] section.block.sub{padding-top:.6rem}
 #lf-about[open]>summary::before{content:"\2212"}
 #lf-about .body{padding:0 .25rem .8rem}
 #lf-about .body p{margin:0;max-width:88ch;font-size:1rem;line-height:1.55;color:var(--ink)}
-/* W8 about this page */
 .watch-about{margin-top:2.4rem;padding-top:1rem;border-top:1px solid var(--rule)}
 .watch-about h2{margin:0 0 .45rem}
 .watch-about p{margin:0 0 .6rem;max-width:88ch;font-size:.98rem;line-height:1.55;color:var(--ink)}
-.watch-about .nm-prepared{margin:0;color:var(--muted)}
-/* W9 the Caltech footer's torch overlaps the frame's last 50 px */
+.watch-about .nm-prepared{margin:0 0 .6rem;color:var(--ink);font-size:.98rem}
+.watch-about p:last-child{margin-bottom:0}
 .embed #main{padding-bottom:5.5rem}
-/* W11 phones: a finger on the zoom strip can still scroll the page (sideways drags still move the window);
-   buttons do not break into several lines; buttons are tall enough to tap */
 .zwin{touch-action:pan-y}
 .zrow .tbtn{white-space:nowrap;flex:none}
 @media (max-width:640px){.zrow{flex-wrap:wrap;gap:.25rem .6rem}.zrow>span{flex:1 1 100%}}
-/* the months strip was clipped ("Aug–Oct" cut off) on screens up to 360 px wide: label above, tighter chips, and
-   the strip may wrap rather than hide a chip */
 @media (max-width:400px){
   #nm-bar .nm-ctl{flex-wrap:wrap;gap:.2rem .4rem;max-width:100%}
   #nm-bar .nm-ctl-l{flex:1 1 100%}
@@ -710,8 +708,6 @@ html[data-only] section.block.sub{padding-top:.6rem}
   .tbtn,.lg,.nm-seg button,#nm-play,.nm-chead .nm-png{min-height:2.25rem}
   .nm-seg button{padding-top:.35rem;padding-bottom:.35rem}
 }
-/* W12 one look across sections: "CO₂ growth by latitude" is a section of its own in the navigation, so its heading
-   is as large as the others; "More about the stripes" is a toggle row like the rows under the land-flux chart */
 #lat-h{font-size:clamp(1.55rem,1.25rem + 1vw,2rem)}
 .lf-caption{font-size:.88rem;max-width:52rem;margin:.6rem 0 .8rem}
 details.lf-more-sm{margin:.7rem 0 0;border-block:1px solid var(--rule)}
@@ -773,7 +769,7 @@ details.lf-more-sm>.caption{margin:0 0 .8rem;padding:0 .25rem;font-size:1rem;lin
       });
     })();
     </script>
-      <p class="dek" id="dek">El Niño dries out tropical land, dramatically changing the uptake and release of CO₂ to the atmosphere. By September and October 2026, as El Niño conditions intensified, CO₂ was building up in the atmosphere almost twice as fast as the 2016–2025 average, even though fossil emissions held steady. This page follows how fast CO₂ is building up in the atmosphere through the 2026 El Niño, measured by NASA’s <a href="https://ocov2.jpl.nasa.gov/">OCO-2</a> and Japan’s <a href="https://global.jaxa.jp/projects/sat/gosat/">GOSAT</a> satellites using the <a href="https://doi.org/10.1029/2023AV001145">GRESO</a> method. Using these data, we estimate the change in how the land and atmosphere exchange carbon – the so-called “net land CO₂ flux”. Latest data: October 2026 (preliminary).</p>
+      <p class="dek" id="dek">El Niño dries out tropical land, dramatically changing the uptake and release of CO₂ to the atmosphere. By September and October 2026, as El Niño conditions intensified, CO₂ was building up in the atmosphere almost twice as fast as the 2016–2025 average, even though fossil emissions held steady. This page follows how fast CO₂ is building up in the atmosphere through the 2026 El Niño, measured by NASA’s <a href="https://ocov2.jpl.nasa.gov/">OCO-2</a> and Japan’s <a href="https://global.jaxa.jp/projects/sat/gosat/">GOSAT</a> satellites using the <a href="https://doi.org/10.1029/2023AV001145">GRESO</a> method. We use more satellite observations to understand key events which are shaping the growth rate changes.</p>
       </div>
     </section>
   </div>
@@ -898,8 +894,8 @@ details.lf-more-sm>.caption{margin:0 0 .8rem;padding:0 .25rem;font-size:1rem;lin
     </section>
       <section id="about" class="watch-about" aria-labelledby="about-h">
         <h2 id="about-h">About this page</h2>
-        <p>This unfolding event is being documented in near real time at the OCO Science Applications and Partnerships Center at Caltech. The Center is led by Christian Frankenberg, Junjie Liu, Kimberley Miner, Nicholas Parazoo, and Paul Wennberg, and supported by individual and foundation philanthropy including the Heising-Simons Foundation, as well as <a href="https://resnick.caltech.edu/">Caltech’s Resnick Sustainability Institute</a>. The OCO data used in this analysis is created at JPL by a science team led by Vivienne Payne and Robert Nelson. Similar data from GOSAT is developed by Christopher O’Dell and Thomas Taylor, scientists at Colorado State University supported by the OCO project.</p>
         <p class="nm-prepared">Prepared by Sudhanshu Pandey (JPL, Caltech), OCO Science Applications and Partnerships Center, Caltech.</p>
+        <p>This unfolding event is being documented in near real time at the OCO Science Applications and Partnerships Center at Caltech. The Center is led by Christian Frankenberg, Junjie Liu, Kimberley Miner, Nicholas Parazoo, and Paul Wennberg, and supported by individual and foundation philanthropy including the Heising-Simons Foundation, as well as <a href="https://resnick.caltech.edu/">Caltech’s Resnick Sustainability Institute</a>. The OCO data used in this analysis is created at JPL by a science team led by Vivienne Payne and Robert Nelson. Similar data from GOSAT is developed by Christopher O’Dell and Thomas Taylor, scientists at Colorado State University supported by the OCO project.</p>
       </section>
   </div>
 
@@ -4461,25 +4457,15 @@ if (window.IntersectionObserver) {
 <script>(function(){var d=document.getElementById('annual-toggle');if(!d)return;
 d.addEventListener('toggle',function(){if(d.open){requestAnimationFrame(function(){window.dispatchEvent(new Event('resize'));});}});})();</script>
 <script>
-/* El Niño watch (5 Dec 2026): the section navigation under the title, and how the page behaves inside a frame
-   (oco.caltech.edu/el_nino_watch frames it from another site).
 
-   Framed, this page cannot scroll the framing page itself. Safari (every iPhone) also refuses to follow a jump link
-   out of a frame that belongs to another site. So a navigation chip does the first of these that works:
-     1. not framed: scroll to the section;
-     2. framed, and the framing page's script says it scrolls for us: ask it to (a postMessage with the position);
-     3. framed, no such script: try the browser's own scrolling, look whether the section is now on screen, and if it
-        is not, show that section alone, right under the navigation ("Show all" brings the page back).
-   The page also tells the framing page how tall it is, so that page can size the frame (as embed_height.js did). */
 (function () {
   "use strict";
   var win = window, doc = document, root = doc.documentElement;
   var framed = win.parent !== win && !!win.postMessage;
   var main = doc.getElementById("main"), nav = doc.getElementById("watch-nav");
-  var parentCan = {};   /* what the framing page's script handles: "height", "scroll" */
+  var parentCan = {};   
   var reduce = !!(win.matchMedia && win.matchMedia("(prefers-reduced-motion: reduce)").matches);
-
-  /* ---- height: only the number is sent ---- */
+  var BAR = 52;         
   var last = 0, queued = false;
   function height() {
     var y = win.scrollY || win.pageYOffset || 0, h = doc.body.offsetHeight;
@@ -4493,13 +4479,12 @@ d.addEventListener('toggle',function(){if(d.open){requestAnimationFrame(function
     last = h;
     win.parent.postMessage({ type: "el-nino-watch:height", height: h }, "*");
   }
-  function soon() { if (framed && !queued) { queued = true; setTimeout(send, 60); } }   /* a timer, not rAF: rAF pauses in hidden pages */
+  function soon() { if (framed && !queued) { queued = true; setTimeout(send, 60); } }   
   function fire(name) {
     var e;
     try { e = new Event(name); } catch (err) { e = doc.createEvent("Event"); e.initEvent(name, false, false); }
     win.dispatchEvent(e);
   }
-
   if (framed) {
     win.addEventListener("load", soon);
     win.addEventListener("resize", soon);
@@ -4513,58 +4498,79 @@ d.addEventListener('toggle',function(){if(d.open){requestAnimationFrame(function
       last = 0; soon();
     });
     soon();
-
-    /* A link followed inside the frame would replace this page there, or be refused and leave the frame blank:
-       open other sites in a new tab instead. The click handler also covers links the charts add later. */
     doc.addEventListener("click", function (e) {
       var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
       if (a && /^https?:/i.test(a.getAttribute("href") || "") && !a.target) { a.target = "_blank"; a.rel = "noopener"; }
     }, true);
   }
-
   if (!nav) return;
   var chips = nav.querySelectorAll("a[data-sec]"), allChip = nav.querySelector(".wnav-all");
-  var alone = false;   /* true once case 3 was needed: later chips then switch sections without trying to scroll */
-
+  var alone = false;   
+  var secs = [], i, el;
+  for (i = 0; i < chips.length; i++) {
+    el = chips[i].getAttribute("data-sec") ? doc.getElementById(chips[i].getAttribute("data-sec")) : null;
+    if (el) secs.push([chips[i].getAttribute("data-sec"), el]);
+  }
   function mark(id) {
-    for (var i = 0; i < chips.length; i++) {
-      if (id && chips[i].getAttribute("data-sec") === id) chips[i].setAttribute("aria-current", "true");
-      else chips[i].removeAttribute("aria-current");
+    for (var k = 0; k < chips.length; k++) {
+      if (id && chips[k].getAttribute("data-sec") === id) chips[k].setAttribute("aria-current", "true");
+      else chips[k].removeAttribute("aria-current");
     }
   }
-  /* show one section alone under the navigation, or (id "") the whole page again */
   function only(id) {
     if (id) root.setAttribute("data-only", id); else root.removeAttribute("data-only");
     if (allChip) allChip.hidden = !id;
-    mark(id);
-    fire("resize");   /* the charts measure their boxes again */
-    soon();
+    spied = id; mark(id);
+    fire("resize");   
+    soon(); tick();
   }
-  /* The part of this page that is on screen, in this page's own coordinates. An IntersectionObserver reports it
-     even from a frame of another site, where the scroll position of the framing page cannot be read. */
   function onScreen(cb) {
     if (!win.IntersectionObserver) { cb(null); return; }
-    var io = new IntersectionObserver(function (es) {
-      io.disconnect();
+    var io1 = new IntersectionObserver(function (es) {
+      io1.disconnect();
       var r = es[0].intersectionRect;
       cb(es[0].isIntersecting && r.height > 0 ? { top: r.top, bottom: r.bottom } : null);
     });
-    io.observe(doc.body);
+    io1.observe(doc.body);
   }
+  var jump = 0;
+  function docY(t) { return t.getBoundingClientRect().top + (win.scrollY || win.pageYOffset || 0); }
+  function askParent(y) { win.parent.postMessage({ type: "el-nino-watch:scroll", top: Math.max(0, Math.round(y - BAR - 10)) }, "*"); }
+  function follow(t, y0) {
+    var mine = ++jump, sent = y0;
+    [650, 1400, 2300, 3300].forEach(function (ms) {
+      setTimeout(function () {
+        if (mine !== jump) return;
+        var y = docY(t);
+        if (Math.abs(y - sent) <= 6) return;   
+        sent = y;
+        if (framed) askParent(y);
+        else { try { t.scrollIntoView({ behavior: "auto", block: "start" }); } catch (e) { t.scrollIntoView(true); } }
+      }, ms);
+    });
+  }
+  function stopFollow() { jump++; }
+  win.addEventListener("wheel", stopFollow, { passive: true });
+  win.addEventListener("touchstart", stopFollow, { passive: true });
+  win.addEventListener("keydown", stopFollow);
   function go(id) {
     var t = doc.getElementById(id);
     if (!t) return;
+    if (!t.hasAttribute("tabindex")) t.setAttribute("tabindex", "-1");
+    try { t.focus({ preventScroll: true }); } catch (e0) {  }
     if (alone) { only(id); return; }
+    spied = id; mark(id);
     if (!framed) {
       try { t.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); } catch (e) { t.scrollIntoView(true); }
+      follow(t, docY(t));
       return;
     }
     if (parentCan.scroll) {
-      var y = t.getBoundingClientRect().top + (win.scrollY || win.pageYOffset || 0);
-      win.parent.postMessage({ type: "el-nino-watch:scroll", top: Math.round(y) }, "*");
+      var y = docY(t);
+      askParent(y); follow(t, y);
       return;
     }
-    try { t.scrollIntoView(true); } catch (e2) { /* nothing to do */ }
+    try { t.scrollIntoView(true); } catch (e2) {  }
     setTimeout(function () {
       onScreen(function (v) {
         var top = t.getBoundingClientRect().top;
@@ -4577,9 +4583,73 @@ d.addEventListener('toggle',function(){if(d.open){requestAnimationFrame(function
     var a = e.target && e.target.closest ? e.target.closest("a[data-sec]") : null;
     if (!a) return;
     e.preventDefault();
+    e.stopPropagation();   
     var id = a.getAttribute("data-sec");
     if (id) go(id); else only("");
   });
+  var apple = /Apple/.test(navigator.vendor || "");
+  var hold = doc.createElement("div");
+  hold.id = "watch-nav-hold";
+  nav.parentNode.insertBefore(hold, nav);
+  var pinned = false, visTop = 0, visBottom = 0, moving = false, seen = -1, spied = "", waiting = false, probe = null, io = null;
+  function canPin() { return !alone && (!framed || !!parentCan.scroll || !apple); }
+  function unpin() {
+    if (!pinned) return;
+    pinned = false;
+    nav.classList.remove("pinned"); nav.classList.remove("moving");
+    nav.style.top = ""; hold.style.height = "0";
+    root.style.setProperty("--wnav-pin-h", "0px");
+  }
+  function spy() {   
+    if (alone || root.hasAttribute("data-only")) return;
+    var line = visTop + BAR + 44, cur = "", k;
+    for (k = 0; k < secs.length; k++) if (secs[k][1].getBoundingClientRect().top <= line) cur = secs[k][0];
+    var end = framed ? visBottom >= win.innerHeight - 4 : win.innerHeight + (win.scrollY || win.pageYOffset || 0) >= root.scrollHeight - 4;
+    if (end && cur && secs.length) cur = secs[secs.length - 1][0];   
+    if (cur !== spied) { spied = cur; mark(cur); }
+  }
+  function place() {
+    waiting = false;
+    if (!canPin()) { unpin(); return; }
+    var past = hold.getBoundingClientRect().top < visTop - 0.5;
+    if (past && !pinned) {
+      var next = nav.nextElementSibling, h0 = nav.offsetHeight, y0 = next ? next.getBoundingClientRect().top : 0;
+      hold.style.height = h0 + "px";
+      nav.classList.add("pinned"); pinned = true;
+      if (next) hold.style.height = Math.max(0, h0 + y0 - next.getBoundingClientRect().top) + "px";
+      root.style.setProperty("--wnav-pin-h", nav.offsetHeight + "px");
+    } else if (!past && pinned) unpin();
+    if (pinned) {
+      nav.style.top = Math.round(visTop) + "px";
+      if (moving) nav.classList.add("moving"); else nav.classList.remove("moving");
+    }
+    spy();
+  }
+  function tick() {
+    if (waiting) return;
+    waiting = true;
+    if (win.requestAnimationFrame) win.requestAnimationFrame(place); else setTimeout(place, 16);
+  }
+  function look() {   
+    if (!io) {
+      probe = doc.createElement("div");
+      probe.setAttribute("aria-hidden", "true");
+      probe.style.cssText = "position:fixed;left:0;top:0;width:1px;height:100%;visibility:hidden;pointer-events:none";
+      doc.body.appendChild(probe);
+      io = new IntersectionObserver(function (es) {
+        var e = es[es.length - 1];
+        if (!e.isIntersecting) return;
+        var t = Math.max(0, e.intersectionRect.top);
+        moving = Math.abs(t - seen) > 1; seen = t; visTop = t; visBottom = e.intersectionRect.bottom;
+        place();
+      });
+    }
+    io.unobserve(probe); io.observe(probe);
+  }
+  win.addEventListener("scroll", tick, { passive: true });
+  win.addEventListener("resize", tick);
+  if (framed && win.IntersectionObserver) setInterval(function () { if (canPin() || pinned) look(); }, 200);
+  tick();
 })();
 </script>
 </body>
